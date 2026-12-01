@@ -31,7 +31,7 @@ const w=g[4].toUpperCase();
 if(w=="TRUE"||w=="FALSE")return[0,w=="TRUE"];
 if(o()=="("){
 i++;const a=[];
-if(o()!=")"){a.push(x());while(o()==","){i++;a.push(x())}}
+if(o()!=")")for(a.push(x());o()==",";){i++;a.push(x())}
 i++;return[4,w,a];
 }
 return[0,M];
@@ -60,11 +60,11 @@ const CY=new Set(),EG={};
 for(const k of Y)EG[k]=cells[k].r.filter(x=>cells[x]?.r);
 for(const k of Y){
 const s=new Set(),q=EG[k].slice();
-while(q.length){const n=q.pop();if(n==k){CY.add(k);break}if(!s.has(n))q.push(...EG[n]),s.add(n);}
+while(q.length){const n=q.pop();if(n==k){CY.add(k);break}if(!s.has(n))s.add(n),q.push(...EG[n]);}
 }
 const memo={};
 const get=k=>cells[k]?CY.has(k)?Q:k in memo?memo[k]:memo[k]=ev(cells[k].a):null;
-const RC=n=>{let o=[];for(let r=n[2];r<=n[4];r++)for(let c=n[1];c<=n[3];)o.push(get(r*32+c++));return o}
+const RC=n=>{let o=[];for(let r=n[2];r<=n[4];r++)for(let c=n[1];c<=n[3];c++)o.push(get(r*32+c));return o}
 const IT=(A,f)=>{for(const a of A)for(const v of a[0]==1?RC(a):[ev(a)]){const r=f(v,a[0]-1);if(r)return r}};
 function FN(name,A){
 switch(name){
